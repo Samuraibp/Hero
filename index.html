@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="./src/assets/css/main.css">
+  <title>RPG Inventory Manager</title>
+</head>
+
+<body>
+  <h1>⚔️ RPG Inventory Manager</h1>
+  <div id="msg"></div>
+
+  <div id="create" hidden>
+    <div class="panel">
+      <h2>Создание персонажа</h2>
+      <p><input id="cname" placeholder="Имя героя" maxlength="20" style="width:100%"></p>
+      <div class="classes" id="classes"></div>
+      <button class="primary" id="startBtn" style="width:100%">Начать приключение</button>
+      <p class="muted">Или загрузите сохранение: <input type="file" accept=".json,application/json" class="importFile">
+      </p>
+    </div>
+  </div>
+
+  <div id="game" hidden>
+    <div class="layout">
+      <aside>
+        <div class="panel" id="hero"></div>
+        <div class="panel">
+          <h2>Экипировка</h2>
+          <div class="slots" id="slots"></div>
+        </div>
+      </aside>
+      <main>
+        <div class="panel">
+          <h2>Инвентарь <span id="cap" class="muted"></span></h2>
+          <div class="tools">
+            <input type="search" id="q" placeholder="Поиск по названию…">
+            <select id="fType">
+              <option value="">Все типы</option>
+            </select>
+            <select id="fRar">
+              <option value="">Любая редкость</option>
+            </select>
+            <select id="sort">
+              <option value="">Сортировка: по порядку</option>
+              <option value="name">По названию</option>
+              <option value="rarity">По редкости</option>
+              <option value="cost">По стоимости</option>
+              <option value="type">По типу</option>
+            </select>
+          </div>
+          <div class="tools">
+            <button class="primary" data-act="chest">🎁 Открыть сундук</button>
+            <select id="addSel"></select><button data-act="add">Добавить</button>
+          </div>
+          <div id="grid"></div>
+        </div>
+        <div class="panel detail" id="detail"></div>
+        <div class="panel">
+          <h2>Сохранение</h2>
+          <div class="tools">
+            <button data-act="export">⬇ Экспорт .json</button>
+            <label>⬆ Импорт: <input type="file" accept=".json,application/json" class="importFile"></label>
+            <button data-act="reset" id="resetBtn">Новый персонаж</button>
+          </div>
+          <details>
+            <summary>Редактор JSON</summary>
+            <textarea id="json" spellcheck="false"></textarea>
+            <button data-act="applyJson">Применить JSON</button>
+          </details>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="./src/assets/js/main.js"></script>
+</body>
+
+</html>

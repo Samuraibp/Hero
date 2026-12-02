@@ -1,0 +1,279 @@
+:root {
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #14110f;
+    --panel: #201a16;
+    --panel2: #2b231d;
+    --line: #4a3a2c;
+    --text: #eadfcf;
+    --muted: #a89a86;
+    --gold: #f0c24b;
+    --accent: #c0392b;
+    --Common: #9aa0a6;
+    --Rare: #4aa3ff;
+    --Epic: #b565f5;
+    --Legendary: #ffa63a
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, #2a2018, var(--bg));
+    color: var(--text);
+    font: 15px/1.4 Georgia, "Times New Roman", serif;
+    min-height: 100vh
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 8px;
+    font-weight: 700;
+    letter-spacing: .5px
+}
+
+h1 {
+    color: var(--gold);
+    text-align: center;
+    font-size: 24px;
+    padding: 12px
+}
+
+h2 {
+    font-size: 17px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 4px
+}
+
+button,
+select,
+input {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 10px
+}
+
+button {
+    cursor: pointer
+}
+
+button:hover:not(:disabled) {
+    border-color: var(--gold)
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default
+}
+
+button.primary {
+    background: var(--accent);
+    border-color: #e05a4a;
+    font-weight: 700
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px
+}
+
+#create {
+    max-width: 640px;
+    margin: 20px auto;
+    padding: 0 12px
+}
+
+.classes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 12px 0
+}
+
+.cls {
+    cursor: pointer;
+    text-align: center;
+    padding: 12px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel2)
+}
+
+.cls.on {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px #f0c24b55
+}
+
+#game {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 12px 20px
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 12px
+}
+
+@media(max-width:800px) {
+    .layout {
+        grid-template-columns: 1fr
+    }
+}
+
+.bar {
+    height: 14px;
+    background: #000;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid var(--line)
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(#e0554a, #8e2418)
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-top: 8px
+}
+
+.gold {
+    color: var(--gold);
+    font-weight: 700
+}
+
+.slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.slot,
+.card {
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel2);
+    padding: 6px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 70px;
+    font-size: 13px
+}
+
+.slot.empty {
+    border-style: dashed;
+    color: var(--muted)
+}
+
+.card.sel,
+.slot.sel {
+    outline: 2px solid var(--gold)
+}
+
+.ico {
+    font-size: 24px
+}
+
+.Common {
+    border-color: var(--Common)
+}
+
+.Rare {
+    border-color: var(--Rare)
+}
+
+.Epic {
+    border-color: var(--Epic)
+}
+
+.Legendary {
+    border-color: var(--Legendary);
+    box-shadow: 0 0 8px #ffa63a55
+}
+
+.tc-Common {
+    color: var(--Common)
+}
+
+.tc-Rare {
+    color: var(--Rare)
+}
+
+.tc-Epic {
+    color: var(--Epic)
+}
+
+.tc-Legendary {
+    color: var(--Legendary)
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px
+}
+
+.tools input[type=search] {
+    flex: 1;
+    min-width: 120px
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px
+}
+
+.detail .row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 8px
+}
+
+#msg {
+    min-height: 22px;
+    text-align: center;
+    color: var(--gold)
+}
+
+#msg.bad {
+    color: #ff7a6b
+}
+
+textarea {
+    width: 100%;
+    height: 160px;
+    background: #0d0b09;
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font: 12px monospace
+}
+
+.muted {
+    color: var(--muted)
+}
